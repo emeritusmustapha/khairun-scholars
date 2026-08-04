@@ -6,13 +6,12 @@
   <title>Content Manager</title>
 </head>
 <body>
-  <!-- This script forces the CMS to look for your config.yml -->
+  <!-- Load the modern Decap CMS Library from a CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms-app@3.0.0/dist/decap-cms-app.js"></script>
+  
+  <!-- This script forces it to use your GitHub Token immediately -->
   <script>
-    window.CMS_MANUAL_INIT = true;
-  </script>
-  <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
-  <script>
-    // Initialize the CMS manually with your exact configuration
+    // This initializes the CMS with your settings and disables the Netlify redirect
     CMS.init({
       config: {
         backend: {
