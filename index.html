@@ -119,10 +119,10 @@ card.style.display = 'none';
 });
 });
 
-// Automatically load posts from the 'posts' folder on GitHub
 async function loadPosts() {
-const response = await fetch('https://api.github.com/repos/emeritusmustapha/khairun-scholars/contents/posts');
-const files = await response.json();
+const response = await fetch('https://raw.githubusercontent.com/emeritusmustapha/khairun-scholars/main/posts');
+const text = await response.text();
+const files = text.split('\n').filter(line => line.trim().endsWith('.md'));
 const grid = document.getElementById('newsGrid');
 grid.innerHTML = '';
 if (files.length === 0) {
@@ -130,13 +130,12 @@ grid.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">No p
 return;
 }
 for (const file of files) {
-if (file.name.endsWith('.md')) {
-const res = await fetch(file.download_url);
-const text = await res.text();
-const title = text.match(/title: "(.*)"/)?.[1] || file.name.replace('.md', '');
-const date = text.match(/date: (.*)/)?.[1] || '';
-const image = text.match(/image: (.*)/)?.[1] || 'pictures/hero.jpeg';
-const body = text.replace(/---[\s\S]*?---/, '').trim();
+const res = await fetch(`https://raw.githubusercontent.com/emeritusmustapha/khairun-scholars/main/posts/${file.trim()}`);
+const content = await res.text();
+const title = content.match(/title: "(.*)"/)?.[1] || file.replace('.md', '');
+const date = content.match(/date: (.*)/)?.[1] || '';
+const image = content.match(/image: (.*)/)?.[1] || 'pictures/hero.jpeg';
+const body = content.replace(/---[\s\S]*?---/, '').trim();
 const excerpt = body.split(' ').slice(0, 15).join(' ') + '...';
 const card = document.createElement('article');
 card.className = 'blog-card';
@@ -150,7 +149,6 @@ card.innerHTML = `
 </div>
 `;
 grid.appendChild(card);
-}
 }
 }
 loadPosts();
