@@ -93,7 +93,7 @@ footer p{font-size:0.85rem;}
 <div class="section-header"><h2>Latest News & Updates</h2></div>
 <div class="search-wrapper"><input type="text" id="searchInput" placeholder="Search news articles..."></div>
 <div class="blog-grid" id="newsGrid">
-<!-- Blog posts will be loaded here dynamically by the script below -->
+<!-- Blog posts will be loaded here dynamically -->
 </div>
 <section class="subscribe-section">
 <h3>Subscribe to our Newsletter</h3>
@@ -148,7 +148,7 @@ card.innerHTML = `
 <div class="date">${date}</div>
 <h3>${title}</h3>
 <p>${excerpt}</p>
-<a href="news.html" class="read-more">Read More</a>
+<a href="article.html?post=${file.name}" class="read-more">Read More</a>
 </div>
 `;
 grid.appendChild(card);
