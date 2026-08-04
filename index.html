@@ -53,8 +53,12 @@ nav a{color:#ffffff;text-decoration:none;font-weight:500;font-size:0.9rem;}
 .blog-content h3{font-family:'Playfair Display',serif;color:#111;font-size:1.2rem;margin-bottom:0.5rem;line-height:1.3;}
 .blog-content p{color:#555;line-height:1.5;font-size:0.9rem;margin-bottom:1.2rem;flex-grow:1;}
 .blog-content .read-more{color:#1e3a8a;text-decoration:none;font-weight:600;font-size:0.85rem;align-self:flex-start;}
-.view-all-wrapper{text-align:center;margin-top:2rem;}
-.view-all-btn{display:inline-block;padding:12px 32px;background-color:#1e3a8a;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:600;font-size:0.95rem;}
+
+/* --- PROFESSIONAL, CLEAN "VIEW ALL" BUTTON --- */
+.view-all-wrapper{text-align:center;margin-top:2.5rem;}
+.view-all-btn{display:inline-block;padding:14px 40px;border:1px solid #1e3a8a;background-color:transparent;color:#1e3a8a;text-decoration:none;border-radius:50px;font-weight:500;font-size:0.9rem;letter-spacing:0.5px;transition:all 0.2s ease;}
+.view-all-btn:hover{background-color:#1e3a8a;color:#ffffff;}
+
 .subscribe-section{background-color:#ffffff;border:1px solid #eaeaea;border-radius:8px;padding:3rem 2rem;text-align:center;margin-top:3rem;box-shadow:0 2px 15px rgba(0,0,0,0.03);}
 .subscribe-section h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:#111;margin-bottom:0.5rem;}
 .subscribe-section p{color:#666;margin-bottom:1.5rem;font-size:0.95rem;}
@@ -95,10 +99,9 @@ footer p{font-size:0.85rem;}
 <div class="section-header"><h2>Latest News & Updates</h2></div>
 <div class="search-wrapper"><input type="text" id="searchInput" placeholder="Search news articles..."></div>
 <div class="blog-grid" id="newsGrid">
-<!-- Blog posts will be loaded here dynamically -->
 </div>
 <div class="view-all-wrapper">
-    <a href="news.html" class="view-all-btn">View All Posts →</a>
+    <a href="news.html" class="view-all-btn">View All Posts</a>
 </div>
 <section class="subscribe-section">
 <h3>Subscribe to our Newsletter</h3>
@@ -136,7 +139,6 @@ grid.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">No p
 return;
 }
 
-// LIMIT TO 5 POSTS HERE
 const maxPosts = 5;
 const displayFiles = files.slice(0, maxPosts);
 
