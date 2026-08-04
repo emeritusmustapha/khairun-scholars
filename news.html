@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>News & Updates | Khairun Scholars Forum</title>
-  <link rel="icon" type="image/png" href="pictures/favicon.png" />
+<link rel="icon" type="image/png" href="pictures/favicon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Read the latest news, scholarship announcements, leadership summit updates, and community impact stories.">
 <meta name="keywords" content="Khairun, Scholars, Forum, News, Updates, Education, Nigeria, Scholarships, Leadership">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Khairun Scholars Forum">
-<link rel="canonical" href="https://your-website-url.com/news">
+<link rel="canonical" href="https://khairun-scholars.vercel.app/news">
 <meta property="og:title" content="News & Updates | Khairun Scholars Forum">
 <meta property="og:description" content="Stay informed with the latest announcements, events, and opportunities from the Khairun Scholars Forum.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://your-website-url.com/news">
+<meta property="og:url" content="https://khairun-scholars.vercel.app/news">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,44 +81,7 @@ footer p{font-size:0.85rem;}
 <div class="container">
 <div class="section-header"><h2>All Announcements</h2></div>
 <div class="search-wrapper"><input type="text" id="searchInput" placeholder="Search announcements..."></div>
-<div class="news-list" id="newsList">
-<article class="news-item">
-<img src="pictures/mentorship.jpg" alt="Mentorship">
-<div class="news-content">
-<div class="date">August 1, 2026</div>
-<h3>New Mentorship Program Launched</h3>
-<p>Connecting students with accomplished professionals across various industries. Applications open now.</p>
-<a href="article.html" class="read-more">Read More</a>
-</div>
-</article>
-<article class="news-item">
-<img src="pictures/summit.jpg" alt="Summit">
-<div class="news-content">
-<div class="date">July 25, 2026</div>
-<h3>Leadership Summit Dates</h3>
-<p>Save the date for November 5th to 7th. Theme: Innovation and Impact in Education.</p>
-<a href="article.html" class="read-more">Read More</a>
-</div>
-</article>
-<article class="news-item">
-<img src="pictures/scholarships.jpg" alt="Scholarships">
-<div class="news-content">
-<div class="date">July 10, 2026</div>
-<h3>Three New Scholarships</h3>
-<p>New scholarship opportunities announced for the 2026 academic year, including the Merit Scholarship.</p>
-<a href="article.html" class="read-more">Read More</a>
-</div>
-</article>
-<article class="news-item">
-<img src="pictures/outreach.jpg" alt="Outreach">
-<div class="news-content">
-<div class="date">June 20, 2026</div>
-<h3>Community Outreach Expands</h3>
-<p>Our Impact initiative is expanding to three new regions, bringing resources to underserved communities.</p>
-<a href="article.html" class="read-more">Read More</a>
-</div>
-</article>
-</div>
+<div class="news-list" id="newsList"></div>
 <section class="subscribe-section">
 <h3>Subscribe to our Newsletter</h3>
 <p>Get the latest news, scholarship opportunities, and leadership updates delivered straight to your inbox.</p>
@@ -141,6 +105,41 @@ item.style.display = 'none';
 }
 });
 });
+
+async function loadNews() {
+const response = await fetch('https://api.github.com/repos/emeritusmustapha/khairun-scholars/contents/posts');
+const files = await response.json();
+const list = document.getElementById('newsList');
+list.innerHTML = '';
+if (files.length === 0) {
+list.innerHTML = '<p style="text-align:center;color:#666;padding:2rem;">No posts yet. Check back soon!</p>';
+return;
+}
+for (const file of files) {
+if (file.name.endsWith('.md')) {
+const res = await fetch(file.download_url);
+const text = await res.text();
+const title = text.match(/title: "(.*)"/)?.[1] || file.name.replace('.md', '');
+const date = text.match(/date: (.*)/)?.[1] || '';
+const image = text.match(/image: (.*)/)?.[1] || 'pictures/hero.jpeg';
+const body = text.replace(/---[\s\S]*?---/, '').trim();
+const excerpt = body.split(' ').slice(0, 25).join(' ') + '...';
+const item = document.createElement('article');
+item.className = 'news-item';
+item.innerHTML = `
+<img src="${image}" alt="${title}">
+<div class="news-content">
+<div class="date">${date}</div>
+<h3>${title}</h3>
+<p>${excerpt}</p>
+<a href="article.html" class="read-more">Read More</a>
+</div>
+`;
+list.appendChild(item);
+}
+}
+}
+loadNews();
 </script>
 </body>
 </html>
