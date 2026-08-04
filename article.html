@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Article | Khairun Scholars Forum</title>
-  <link rel="icon" type="image/png" href="pictures/favicon.png" />
+<link rel="icon" type="image/png" href="pictures/favicon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Read the full story and updates from the Khairun Scholars Forum.">
 <meta name="robots" content="index, follow">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -28,16 +29,13 @@ nav a{color:#ffffff;text-decoration:none;font-weight:500;font-size:0.9rem;}
 .article-header .date{color:#1e3a8a;font-weight:600;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
 .article-header h1{font-family:'Playfair Display',serif;font-size:2.5rem;color:#111;line-height:1.3;}
 .article-featured-image{width:100%;height:350px;object-fit:cover;border-radius:8px;margin-bottom:2rem;background-color:#e8e8e8;}
-.article-body p{color:#333;line-height:1.8;font-size:1.05rem;margin-bottom:1.5rem;}
-.share-section{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #eaeaea;text-align:center;}
-.share-section p{font-weight:600;color:#222;margin-bottom:1rem;font-size:0.9rem;}
-.share-btn{display:inline-block;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.9rem;color:#ffffff;margin:0 5px;}
-.share-wa{background-color:#25D366;}
-.share-fb{background-color:#1877F2;}
-.share-btn:hover{opacity:0.8;}
+.article-body{color:#333;line-height:1.8;font-size:1.05rem;}
+.article-body p{margin-bottom:1.5rem;}
+.article-body strong{font-weight:700;}
+.article-body em{font-style:italic;}
 footer{background-color:#111111;color:#aaaaaa;padding:2rem 1.5rem;text-align:center;border-top:1px solid #2a2a2a;}
 footer p{font-size:0.85rem;}
-@media(max-width:600px){nav{flex-direction:column;align-items:center;top:0.5rem;gap:0.5rem;padding:1rem;}nav .logo h2{font-size:1.5rem;text-align:center;}nav .nav-links{gap:12px;background:rgba(0,0,0,0.3);padding:6px 12px;border-radius:30px;}nav .nav-links a{font-size:0.8rem;}.hero-content h1{font-size:2.5rem;}.article-header h1{font-size:1.8rem;}.article-featured-image{height:200px;}.share-btn{display:block;width:100%;margin:5px 0;}}
+@media(max-width:600px){nav{flex-direction:column;align-items:center;top:0.5rem;gap:0.5rem;padding:1rem;}nav .logo h2{font-size:1.5rem;text-align:center;}nav .nav-links{gap:12px;background:rgba(0,0,0,0.3);padding:6px 12px;border-radius:30px;}nav .nav-links a{font-size:0.8rem;}.hero-content h1{font-size:2.5rem;}.article-header h1{font-size:1.8rem;}.article-featured-image{height:200px;}}
 </style>
 </head>
 <body>
@@ -59,26 +57,50 @@ footer p{font-size:0.85rem;}
 </div>
 </section>
 <div class="container">
-<article>
-<div class="article-header">
-<div class="date">August 1, 2026</div>
-<h1>New Mentorship Program Launched</h1>
-</div>
-<img src="pictures/mentorship.jpg" alt="Mentorship Program" class="article-featured-image">
-<div class="article-body">
-<p>The Khairun Scholars Forum is proud to announce the official launch of its highly anticipated Mentorship Program, designed to bridge the gap between academic learning and professional development.</p>
-<p>This initiative connects talented students with accomplished professionals across various industries, including technology, healthcare, engineering, and business. The program aims to provide scholars with real-world insights, career guidance, and valuable networking opportunities.</p>
-<p>Applications are now open for the 2026 cohort. Selected mentees will be paired with a dedicated mentor for a 6-month period, with regular check-ins, workshops, and exclusive seminars.</p>
-<p>To learn more about eligibility and how to apply, please visit our Opportunities page or reach out to the Welfare department.</p>
-</div>
-<div class="share-section">
-<p>Share this Article</p>
-<a href="https://api.whatsapp.com/send?text=Check out this article from Khairun Scholars Forum: https://your-website-url.com/article.html" target="_blank" class="share-btn share-wa">Share on WhatsApp</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://your-website-url.com/article.html" target="_blank" class="share-btn share-fb">Share on Facebook</a>
+<div id="articleContent">
+    <p style="text-align:center;color:#666;">Loading article...</p>
 </div>
 <p style="margin-top:2rem;"><a href="news.html" style="color:#1e3a8a;text-decoration:none;font-weight:600;">Back to News</a></p>
-</article>
 </div>
 <footer><p>&copy; 2026 Khairun Scholars Forum. All rights reserved.</p></footer>
+
+<script>
+async function loadArticle() {
+    const params = new URLSearchParams(window.location.search);
+    const postFile = params.get('post');
+
+    if (!postFile) {
+        document.getElementById('articleContent').innerHTML = '<p style="text-align:center;color:#666;">No article selected.</p>';
+        return;
+    }
+
+    try {
+        const res = await fetch(`https://raw.githubusercontent.com/emeritusmustapha/khairun-scholars/main/posts/${postFile}`);
+        if (!res.ok) throw new Error('Article not found');
+        const text = await res.text();
+
+        const title = text.match(/title: "(.*)"/)?.[1] || 'Untitled';
+        const date = text.match(/date: (.*)/)?.[1] || '';
+        const image = text.match(/image: (.*)/)?.[1] || 'pictures/hero.jpeg';
+        const body = text.replace(/---[\s\S]*?---/, '').trim();
+
+        document.getElementById('articleContent').innerHTML = `
+            <article>
+                <div class="article-header">
+                    <div class="date">${date}</div>
+                    <h1>${title}</h1>
+                </div>
+                <img src="${image}" alt="${title}" class="article-featured-image">
+                <div class="article-body">
+                    ${body.replace(/\n/g, '<br>')}
+                </div>
+            </article>
+        `;
+    } catch (error) {
+        document.getElementById('articleContent').innerHTML = '<p style="text-align:center;color:#666;">Could not load the full article.</p>';
+    }
+}
+loadArticle();
+</script>
 </body>
 </html>
