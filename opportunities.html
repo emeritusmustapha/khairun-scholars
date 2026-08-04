@@ -26,11 +26,15 @@ nav a{color:#ffffff;text-decoration:none;font-weight:500;font-size:0.9rem;}
 .section-header{text-align:center;margin-bottom:2.5rem;}
 .section-header h2{font-family:'Playfair Display',serif;font-size:2rem;color:#222;}
 .section-header p{color:#666;margin-top:0.5rem;max-width:600px;margin-left:auto;margin-right:auto;}
+
+/* --- GRID LAYOUT --- */
 .grid{display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:3rem;}
 @media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);}}
+
+/* --- OPPORTUNITY CARD --- */
 .opp-card{background-color:#ffffff;padding:2rem 1.5rem;border-radius:8px;box-shadow:0 2px 15px rgba(0,0,0,0.03);border:1px solid #eaeaea;text-align:left;display:flex;flex-direction:column;}
-.opp-card .tag{display:inline-block;background-color:#1e3a8a;color:#ffffff;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:20px;margin-bottom:0.8rem;align-self:flex-start;}
+.opp-card .tag{display:inline-block;color:#ffffff;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:20px;margin-bottom:0.8rem;align-self:flex-start;}
 .opp-card h3{font-family:'Playfair Display',serif;color:#111;font-size:1.3rem;margin-bottom:0.5rem;}
 .opp-card .deadline{color:#888;font-size:0.8rem;margin-bottom:0.8rem;}
 .opp-card p{color:#555;line-height:1.6;font-size:0.9rem;margin-bottom:1.2rem;flex-grow:1;}
@@ -59,64 +63,33 @@ footer p{font-size:0.85rem;}
 </div>
 </section>
 <div class="container">
-<section>
-<div class="section-header">
-<h2>Scholarships</h2>
-<p>Financial aid and merit-based awards to support your academic journey.</p>
-</div>
-<div class="grid">
-<div class="opp-card">
-<span class="tag">Scholarship</span>
-<h3>Khairun Merit Scholarship</h3>
-<div class="deadline">Deadline: August 30, 2026</div>
-<p>Full tuition coverage for outstanding students demonstrating academic excellence.</p>
-<a href="#" class="btn-sm">Apply Now</a>
-</div>
-<div class="opp-card">
-<span class="tag">Scholarship</span>
-<h3>Women in Leadership Grant</h3>
-<div class="deadline">Deadline: September 15, 2026</div>
-<p>Financial support and mentorship for female scholars pursuing leadership roles.</p>
-<a href="#" class="btn-sm">Apply Now</a>
-</div>
-<div class="opp-card">
-<span class="tag">Scholarship</span>
-<h3>Community Impact Award</h3>
-<div class="deadline">Deadline: October 1, 2026</div>
-<p>Recognizing students with exceptional commitment to community service.</p>
-<a href="#" class="btn-sm">Apply Now</a>
-</div>
-</div>
-</section>
-<section>
-<div class="section-header">
-<h2>Internships & Events</h2>
-<p>Gain real-world experience and connect with industry professionals.</p>
-</div>
-<div class="grid">
-<div class="opp-card">
-<span class="tag" style="background-color:#2d6a4f;">Internship</span>
-<h3>Research Assistant Program</h3>
-<div class="deadline">Deadline: September 10, 2026</div>
-<p>Work alongside faculty on cutting-edge research projects.</p>
-<a href="#" class="btn-sm">Learn More</a>
-</div>
-<div class="opp-card">
-<span class="tag" style="background-color:#6a2d2d;">Event</span>
-<h3>Annual Leadership Summit</h3>
-<div class="deadline">Date: November 5-7, 2026</div>
-<p>Join industry leaders and scholars for three days of networking.</p>
-<a href="#" class="btn-sm">Register Now</a>
-</div>
-<div class="opp-card">
-<span class="tag" style="background-color:#2d3d6a;">Internship</span>
-<h3>Corporate Mentorship Program</h3>
-<div class="deadline">Deadline: October 20, 2026</div>
-<p>Paid internships with top partner organizations across various sectors.</p>
-<a href="#" class="btn-sm">Apply Now</a>
-</div>
-</div>
-</section>
+
+    <!-- SCHOLARSHIPS SECTION -->
+    <section>
+        <div class="section-header">
+            <h2>Scholarships</h2>
+            <p>Financial aid and merit-based awards to support your academic journey.</p>
+        </div>
+        
+        <!-- SCHOLARSHIP GRID -->
+        <div class="grid" id="scholarshipGrid">
+            <p style="text-align:center;color:#666;grid-column:1/-1;padding:2rem;">No scholarships available at the moment. Please check back later.</p>
+        </div>
+    </section>
+
+    <!-- INTERNSHIPS & EVENTS SECTION -->
+    <section>
+        <div class="section-header">
+            <h2>Internships & Events</h2>
+            <p>Gain real-world experience and connect with industry professionals.</p>
+        </div>
+        
+        <!-- INTERNSHIPS & EVENTS GRID -->
+        <div class="grid" id="eventGrid">
+            <p style="text-align:center;color:#666;grid-column:1/-1;padding:2rem;">No internships or events scheduled at the moment. Please check back later.</p>
+        </div>
+    </section>
+
 </div>
 <footer><p>&copy; 2026 Khairun Scholars Forum. All rights reserved.</p></footer>
 </body>
