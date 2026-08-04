@@ -2,7 +2,6 @@ backend:
   name: github
   repo: emeritusmustapha/khairun-scholars
   branch: main
-  base_url: https://cms.statically.io
 
 media_folder: "pictures"
 public_folder: "/pictures"
