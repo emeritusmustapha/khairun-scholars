@@ -1,11 +1,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Content Manager | Khairun Scholars Forum</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Manager</title>
 </head>
 <body>
-<script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+  <!-- This script forces the CMS to look for your config.yml -->
+  <script>
+    window.CMS_MANUAL_INIT = true;
+  </script>
+  <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+  <script>
+    // Initialize the CMS manually with your exact configuration
+    CMS.init({
+      config: {
+        backend: {
+          name: "github",
+          repo: "emeritusmustapha/khairun-scholars",
+          branch: "main"
+        },
+        media_folder: "pictures",
+        public_folder: "/pictures",
+        collections: [{
+          name: "blog",
+          label: "Blog",
+          folder: "posts",
+          create: true,
+          slug: "{{slug}}",
+          fields: [
+            { label: "Title", name: "title", widget: "string" },
+            { label: "Publish Date", name: "date", widget: "datetime" },
+            { label: "Featured Image", name: "image", widget: "image" },
+            { label: "Body", name: "body", widget: "markdown" }
+          ]
+        }]
+      }
+    });
+  </script>
 </body>
 </html>
