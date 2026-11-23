@@ -58,7 +58,7 @@ Tsadu supports the forum's objectives and participates in outreach and developme
 
 ### Our Commitment to Excellence
 
-The Khairun Scholars Forum is not just about leadership—it is about building a community where every student has a voice. Whether through scholarships, mentorship programs, or community projects, our team is committed to creating lasting impact.
+The Khairun Scholars Forum is not just about leadership,it is about building a community where every student has a voice. Whether through scholarships, mentorship programs, or community projects, our team is committed to creating lasting impact.
 
 We invite all students to join us as we work toward a brighter future.
 
