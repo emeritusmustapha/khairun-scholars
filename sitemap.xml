@@ -5,15 +5,15 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.khairunscholar.com.ng/about.html</loc>
+    <loc>https://www.khairunscholar.com.ng/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.khairunscholar.com.ng/news.html</loc>
+    <loc>https://www.khairunscholar.com.ng/news</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.khairunscholar.com.ng/opportunities.html</loc>
+    <loc>https://www.khairunscholar.com.ng/opportunities</loc>
     <priority>0.8</priority>
   </url>
 </urlset>
