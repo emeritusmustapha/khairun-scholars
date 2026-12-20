@@ -115,60 +115,79 @@ footer p{font-size:0.85rem;}
 <footer><p>&copy; 2026 Khairun Scholars Forum. All rights reserved.</p></footer>
 <script>
 document.getElementById('searchInput').addEventListener('keyup', function() {
-let filter = this.value.toLowerCase();
-let cards = document.querySelectorAll('.blog-card');
-cards.forEach(card => {
-let text = card.innerText.toLowerCase();
-if (text.includes(filter)) {
-card.style.display = 'flex';
-} else {
-card.style.display = 'none';
-}
-});
+  let filter = this.value.toLowerCase();
+  let cards = document.querySelectorAll('.blog-card');
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    if (text.includes(filter)) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
 });
 
 async function loadPosts() {
-try {
-const response = await fetch('https://api.github.com/repos/emeritusmustapha/khairun-scholars/contents/posts');
-const files = await response.json();
-const grid = document.getElementById('newsGrid');
-grid.innerHTML = '';
+  const grid = document.getElementById('newsGrid');
+  try {
+    const response = await fetch('https://api.github.com/repos/emeritusmustapha/khairun-scholars/contents/posts');
+    const files = await response.json();
 
-if (!files || files.length === 0) {
-grid.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">No posts yet. Check back soon!</p>';
-return;
-}
+    const mdFiles = Array.isArray(files)
+      ? files.filter(file => file.name.endsWith('.md'))
+      : [];
 
-const maxPosts = 5;
-const displayFiles = files.slice(0, maxPosts);
+    if (mdFiles.length === 0) {
+      grid.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">No posts yet. Check back soon!</p>';
+      return;
+    }
 
-for (const file of displayFiles) {
-if (file.name.endsWith('.md')) {
-const res = await fetch(file.download_url);
-const text = await res.text();
-const title = text.match(/title: "(.*)"/)?.[1] || file.name.replace('.md', '');
-const date = text.match(/date: (.*)/)?.[1] || '';
-const image = text.match(/image: (.*)/)?.[1] || 'pictures/hero.jpeg';
-const body = text.replace(/---[\s\S]*?---/, '').trim();
-const excerpt = body.split(' ').slice(0, 15).join(' ') + '...';
-const card = document.createElement('article');
-card.className = 'blog-card';
-card.innerHTML = `
-<img src="${image}" alt="${title}" class="blog-image">
+    const posts = await Promise.all(
+      mdFiles.map(async (file) => {
+        const res = await fetch(file.download_url);
+        const text = await res.text();
+        const title = text.match(/title:\s*"(.*)"/)?.[1] || file.name.replace('.md', '');
+        const date = text.match(/date:\s*(.*)/)?.[1]?.trim() || '';
+        const image = text.match(/image:\s*(.*)/)?.[1]?.trim() || 'pictures/hero.jpeg';
+        const body = text.replace(/---[\s\S]*?---/, '').trim();
+        const excerpt = body.split(/\s+/).slice(0, 15).join(' ') + '...';
+        const timestamp = Date.parse(date);
+
+        return {
+          name: file.name,
+          title,
+          date,
+          image,
+          excerpt,
+          timestamp: Number.isNaN(timestamp) ? 0 : timestamp
+        };
+      })
+    );
+
+    posts.sort((a, b) => b.timestamp - a.timestamp);
+
+    const maxPosts = 5;
+    const displayPosts = posts.slice(0, maxPosts);
+
+    grid.innerHTML = '';
+    for (const post of displayPosts) {
+      const card = document.createElement('article');
+      card.className = 'blog-card';
+      card.innerHTML = `
+<img src="${post.image}" alt="${post.title}" class="blog-image">
 <div class="blog-content">
-<div class="date">${date}</div>
-<h3>${title}</h3>
-<p>${excerpt}</p>
-<a href="article.html?post=${file.name}" class="read-more">Read More</a>
+<div class="date">${post.date}</div>
+<h3>${post.title}</h3>
+<p>${post.excerpt}</p>
+<a href="article.html?post=${post.name}" class="read-more">Read More</a>
 </div>
 `;
-grid.appendChild(card);
-}
-}
-} catch (error) {
-console.error('Failed to load posts:', error);
-document.getElementById('newsGrid').innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">Could not load posts. Make sure your repository is public.</p>';
-}
+      grid.appendChild(card);
+    }
+  } catch (error) {
+    console.error('Failed to load posts:', error);
+    grid.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">Could not load posts. Make sure your repository is public.</p>';
+  }
 }
 loadPosts();
 </script>
